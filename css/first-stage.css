@@ -1,0 +1,192 @@
+/* =========================================
+   АРХИВ ПЕРВОГО ЭТАПА
+========================================= */
+
+.first-stage-page {
+  min-height: 65vh;
+  padding-top: 42px;
+  padding-bottom: 64px;
+}
+
+.first-stage-heading {
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.first-stage-subtitle {
+  margin: 12px 0 0;
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.first-stage-description {
+  margin: 18px 0 28px;
+  padding: 17px 19px;
+  border-left: 4px solid var(--gold);
+  border-radius: 0 12px 12px 0;
+  background: var(--soft);
+  color: var(--muted);
+  white-space: pre-line;
+}
+
+.first-stage-block {
+  margin-top: 42px;
+}
+
+.first-stage-block-heading {
+  margin-bottom: 17px;
+}
+
+.first-stage-block-heading .section-kicker {
+  margin-bottom: 7px;
+}
+
+.first-stage-block-heading h2 {
+  margin: 0;
+  font-size: clamp(23px, 4vw, 32px);
+}
+
+/* ТАБЛИЦА */
+
+.first-stage-table {
+  min-width: 610px;
+}
+
+/* МАТЧИ */
+
+.first-stage-matches {
+  display: grid;
+  gap: 11px;
+}
+
+.first-stage-match {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.first-stage-match-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 13px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.first-stage-match-meta span {
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.first-stage-match-scoreline {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.first-stage-match-scoreline strong {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.first-stage-match-scoreline strong:first-child {
+  text-align: left;
+}
+
+.first-stage-match-scoreline strong:last-child {
+  text-align: right;
+}
+
+.first-stage-score {
+  color: var(--primary);
+  font-size: 22px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.first-stage-match-note {
+  margin: 11px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  text-align: center;
+}
+
+/* ИНДИВИДУАЛЬНЫЕ НОМИНАЦИИ */
+
+.first-stage-awards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.first-stage-award {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.first-stage-award-label {
+  display: block;
+  margin-bottom: 9px;
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.first-stage-award h3 {
+  margin: 0 0 7px;
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+
+.first-stage-award p {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.first-stage-award-value {
+  display: inline-block;
+  margin-top: 3px;
+  padding: 6px 9px;
+  border-radius: 7px;
+  color: var(--primary);
+  background: #fff4bd;
+  font-size: 11px;
+}
+
+/* МОБИЛЬНАЯ ВЕРСИЯ */
+
+@media (max-width: 640px) {
+  .first-stage-awards {
+    grid-template-columns: 1fr;
+  }
+
+  .first-stage-match {
+    padding: 13px 11px;
+  }
+
+  .first-stage-match-scoreline {
+    gap: 6px;
+  }
+
+  .first-stage-match-scoreline strong {
+    font-size: 10px;
+  }
+
+  .first-stage-score {
+    font-size: 19px;
+  }
+}
