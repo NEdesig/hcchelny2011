@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="ru">
 <head>
@@ -38,9 +39,11 @@ textarea{min-height:90px}
 .item button{font-size:11px;padding:8px}
 .msg{position:fixed;bottom:12px;left:12px;right:12px;background:#17234c;padding:12px;border-radius:10px;display:none;z-index:10}
 .msg.on{display:block}
+.msg.bad{background:#8c2637}
 .hint{font-size:12px;color:var(--muted);line-height:1.5}
 .divider{height:1px;background:var(--line);margin:18px 0}
 .section-title{margin-top:22px}
+.status{padding:9px 12px;border-radius:8px;background:#08102b;border:1px solid var(--line);margin:10px 0}
 @media(max-width:600px){.grid,.grid3{grid-template-columns:1fr}.item{align-items:flex-start;flex-wrap:wrap}}
 </style>
 </head>
@@ -71,6 +74,7 @@ textarea{min-height:90px}
 <button data-tab="players">Игроки</button>
 <button data-tab="stats">Статистика</button>
 <button data-tab="albums">Альбомы</button>
+<button data-tab="firstStage">Первый этап</button>
 <button data-tab="settings">Настройки</button>
 </nav>
 
@@ -209,9 +213,7 @@ textarea{min-height:90px}
 <div class="field"><label>Имя игрока в составе</label><input id="rosterName"></div>
 <div class="field">
 <label>Роль в стартовом составе</label>
-<select id="rosterRole">
-<option value="">Не в стартовом составе / запас</option>
-</select>
+<select id="rosterRole"><option value="">Не в стартовом составе / запас</option></select>
 <p class="hint">Для расстановки на доске назначь трёх нападающих, двух защитников и основного вратаря.</p>
 </div>
 <button id="rosterSave" class="btn">ДОБАВИТЬ В СОСТАВ</button>
@@ -344,6 +346,99 @@ textarea{min-height:90px}
 <div class="card"><h2>Альбомы</h2><div id="alist"></div></div>
 </section>
 
+<!-- АРХИВ ПЕРВОГО ЭТАПА -->
+<section id="firstStage" class="panel">
+<div class="card">
+<h2>Архив первого этапа</h2>
+<p class="hint">Здесь хранятся только результаты завершённого первого этапа Кубка Поволжья. Текущие матчи и таблица второго этапа не затрагиваются.</p>
+<div id="fsStatus" class="status">Проверка архива…</div>
+<div class="grid">
+<div class="field"><label>Название архива</label><input id="fsTitle" value="Первый этап"></div>
+<div class="field"><label>Сезон</label><input id="fsSeason" value="2026/2027"></div>
+</div>
+<div class="field"><label>Описание</label><textarea id="fsDescription" placeholder="Итоги первого этапа Кубка Поволжья"></textarea></div>
+<button id="fsSaveInfo" class="btn">СОХРАНИТЬ ОПИСАНИЕ</button>
+</div>
+
+<div id="fsEditor" class="hide">
+<div class="card">
+<h2>Итоговая таблица первого этапа</h2>
+<input id="fsStandingsEditId" type="hidden">
+<div class="grid">
+<div class="field"><label>Место</label><input id="fsPlace" type="number" min="1" value="1"></div>
+<div class="field"><label>Команда</label><input id="fsTeam"></div>
+<div class="field"><label>Игры (И)</label><input id="fsGames" type="number" min="0" value="0"></div>
+<div class="field"><label>Победы (В)</label><input id="fsWins" type="number" min="0" value="0"></div>
+<div class="field"><label>Победы в овертайме (ВО)</label><input id="fsWinsOt" type="number" min="0" value="0"></div>
+<div class="field"><label>Победы по буллитам (ВБ)</label><input id="fsWinsSo" type="number" min="0" value="0"></div>
+<div class="field"><label>Поражения (П)</label><input id="fsLosses" type="number" min="0" value="0"></div>
+<div class="field"><label>Поражения в овертайме (ПО)</label><input id="fsLossesOt" type="number" min="0" value="0"></div>
+<div class="field"><label>Поражения по буллитам (ПБ)</label><input id="fsLossesSo" type="number" min="0" value="0"></div>
+<div class="field"><label>Очки (О)</label><input id="fsPoints" type="number" min="0" value="0"></div>
+</div>
+<button id="fsAddTeam" class="btn">ДОБАВИТЬ КОМАНДУ</button>
+<button id="fsCancelTeam" class="btn alt hide">Отмена</button>
+<div class="divider"></div>
+<div id="fsStandingsList"></div>
+</div>
+
+<div class="card">
+<h2>Результаты матчей первого этапа</h2>
+<input id="fsMatchEditId" type="hidden">
+<div class="field"><label>Дата и время</label><input id="fsMatchDate" type="datetime-local"></div>
+<div class="grid">
+<div class="field"><label>Хозяева</label><input id="fsHome"></div>
+<div class="field"><label>Гости</label><input id="fsAway"></div>
+<div class="field"><label>Счёт хозяев</label><input id="fsHomeScore" type="number" min="0"></div>
+<div class="field"><label>Счёт гостей</label><input id="fsAwayScore" type="number" min="0"></div>
+</div>
+<div class="grid">
+<div class="field"><label>Тур / стадия</label><input id="fsRound" placeholder="Например, 5-й тур"></div>
+<div class="field"><label>Арена</label><input id="fsVenue"></div>
+</div>
+<div class="field"><label>Примечание</label><input id="fsMatchNotes"></div>
+<button id="fsAddMatch" class="btn">ДОБАВИТЬ РЕЗУЛЬТАТ</button>
+<button id="fsCancelMatch" class="btn alt hide">Отмена</button>
+<div class="divider"></div>
+<div id="fsMatchesList"></div>
+</div>
+
+<div class="card">
+<h2>Индивидуальные номинации</h2>
+<p class="hint">Каждой номинации соответствует одна запись. Если изменить игрока или показатель и сохранить повторно, прежняя запись этой номинации обновится.</p>
+<div class="field">
+<label>Номинация</label>
+<select id="fsAwardType">
+<option value="top_scorer">Лучший бомбардир</option>
+<option value="top_goal_scorer">Лучший снайпер</option>
+<option value="top_assist">Лучший ассистент</option>
+<option value="plus_minus">Лучший плюс/минус</option>
+<option value="top_defenseman">Лучший бомбардир среди защитников</option>
+</select>
+</div>
+<input id="fsAwardEditId" type="hidden">
+<div class="grid">
+<div class="field"><label>Фамилия и имя игрока</label><input id="fsAwardPlayer"></div>
+<div class="field"><label>Игровой номер</label><input id="fsAwardNumber" type="number" min="0"></div>
+<div class="field"><label>Команда</label><input id="fsAwardTeam"></div>
+<div class="field"><label>Позиция</label><input id="fsAwardPosition" placeholder="Нападающий / Защитник"></div>
+</div>
+<div class="field"><label>Показатель</label><input id="fsAwardValue" placeholder="Например: 25 очков, 14 голов, +12"></div>
+<button id="fsSaveAward" class="btn">СОХРАНИТЬ НОМИНАЦИЮ</button>
+<button id="fsCancelAward" class="btn alt hide">Отмена</button>
+<div class="divider"></div>
+<div id="fsAwardsList"></div>
+</div>
+
+<div class="card">
+<h2>Публикация архива</h2>
+<p class="hint">Пока архив скрыт, посетители сайта не смогут увидеть его данные. Публикуй архив только после заполнения и проверки всех разделов.</p>
+<button id="fsPublish" class="btn">ОПУБЛИКОВАТЬ АРХИВ</button>
+<button id="fsUnpublish" class="btn alt">СКРЫТЬ АРХИВ</button>
+</div>
+</div>
+</section>
+
 <section id="settings" class="panel">
 <div class="card">
 <h2>Настройки сайта</h2>
@@ -374,10 +469,11 @@ const $=x=>document.getElementById(x);
 const B="site-media";
 let db,clubs=[],matches=[],players=[],newsImg=null;
 let currentSeason="2026/2027";
+let firstStageArchive=null;
 
 const v=x=>$(x).value.trim();
 const n=x=>$(x).value===""?null:Number($(x).value);
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
 
 function say(t,b=false){
 $("toast").textContent=t;
@@ -419,6 +515,7 @@ document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("active"
 document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id===b.dataset.tab));
 if(b.dataset.tab==="rosters")safe(loadRosterAdmin);
 if(b.dataset.tab==="players")safe(loadMonthCandidates);
+if(b.dataset.tab==="firstStage")safe(loadFirstStage);
 };
 
 /* НОВОСТИ */
@@ -726,7 +823,7 @@ await loadRosterAdmin();
 say("Состав сохранён");
 });
 
-/* ТУРНИРНАЯ ТАБЛИЦА */
+/* ТУРНИРНАЯ ТАБЛИЦА ВТОРОГО ЭТАПА */
 async function loadTable(){
 let a=await q(db.from("standings").select("*").order("place"));
 let keys=[["games","И"],["wins","В"],["wins_ot","ВО"],["wins_so","ВБ"],["losses","П"],["losses_ot","ПО"],["losses_so","ПБ"],["points","О"]];
@@ -873,6 +970,266 @@ album_id:a.id,image_path:path,sort_order:i
 await loadAlbums();say("Альбом создан");
 });
 
+/* АРХИВ ПЕРВОГО ЭТАПА */
+const fsAwardNames={
+top_scorer:"Лучший бомбардир",
+top_goal_scorer:"Лучший снайпер",
+top_assist:"Лучший ассистент",
+plus_minus:"Лучший плюс/минус",
+top_defenseman:"Лучший бомбардир среди защитников"
+};
+
+async function ensureFirstStageArchive(){
+let rows=await q(db.from("first_stage_archives")
+.select("*")
+.eq("title","Первый этап")
+.eq("competition","Кубок Поволжья")
+.order("created_at",{ascending:true})
+.limit(1));
+
+if(rows.length){
+firstStageArchive=rows[0];
+return firstStageArchive;
+}
+
+let created=await q(db.from("first_stage_archives").insert({
+title:"Первый этап",
+competition:"Кубок Поволжья",
+season:currentSeason,
+description:"Итоги первого этапа Кубка Поволжья",
+is_published:false
+}).select().single());
+
+firstStageArchive=created;
+return created;
+}
+
+async function loadFirstStage(){
+$("fsStatus").textContent="Загрузка архива…";
+$("fsEditor").classList.add("hide");
+
+await ensureFirstStageArchive();
+
+$("fsTitle").value=firstStageArchive.title||"Первый этап";
+$("fsSeason").value=firstStageArchive.season||currentSeason;
+$("fsDescription").value=firstStageArchive.description||"";
+
+$("fsStatus").textContent=firstStageArchive.is_published
+?"Архив опубликован"
+:"Архив создан и скрыт от посетителей";
+
+$("fsEditor").classList.remove("hide");
+
+await Promise.all([
+fsLoadStandings(),
+fsLoadMatches(),
+fsLoadAwards()
+]);
+}
+
+$("fsSaveInfo").onclick=()=>safe(async()=>{
+if(!firstStageArchive)await ensureFirstStageArchive();
+
+let updated=await q(db.from("first_stage_archives").update({
+title:v("fsTitle")||"Первый этап",
+season:v("fsSeason")||null,
+description:v("fsDescription")||null,
+updated_at:new Date().toISOString()
+}).eq("id",firstStageArchive.id).select().single());
+
+firstStageArchive=updated;
+await loadFirstStage();
+say("Описание архива сохранено");
+});
+
+function fsResetTeam(){
+$("fsStandingsEditId").value="";
+$("fsPlace").value="1";
+$("fsTeam").value="";
+["fsGames","fsWins","fsWinsOt","fsWinsSo","fsLosses","fsLossesOt","fsLossesSo","fsPoints"].forEach(id=>$(id).value="0");
+$("fsAddTeam").textContent="ДОБАВИТЬ КОМАНДУ";
+$("fsCancelTeam").classList.add("hide");
+}
+$("fsCancelTeam").onclick=fsResetTeam;
+
+async function fsLoadStandings(){
+let rows=await q(db.from("first_stage_standings")
+.select("*")
+.eq("archive_id",firstStageArchive.id)
+.order("place",{ascending:true}));
+
+$("fsStandingsList").innerHTML=rows.map(r=>item(
+`#${r.place} · ${r.team_name}`,
+`И ${r.games} · В ${r.wins} · ВО ${r.wins_ot} · ВБ ${r.wins_so} · П ${r.losses} · ПО ${r.losses_ot} · ПБ ${r.losses_so} · О ${r.points}`,
+"",
+act("Изменить","fsEditTeam",r.id)+act("Удалить","fsDelTeam",r.id,true)
+)).join("")||"Команд пока нет";
+}
+
+$("fsAddTeam").onclick=()=>safe(async()=>{
+if(!firstStageArchive)throw Error("Архив ещё не загружен");
+if(!v("fsTeam"))throw Error("Введи название команды");
+
+let row={
+archive_id:firstStageArchive.id,
+place:n("fsPlace")||1,
+team_name:v("fsTeam"),
+games:n("fsGames")||0,
+wins:n("fsWins")||0,
+wins_ot:n("fsWinsOt")||0,
+wins_so:n("fsWinsSo")||0,
+losses:n("fsLosses")||0,
+losses_ot:n("fsLossesOt")||0,
+losses_so:n("fsLossesSo")||0,
+points:n("fsPoints")||0
+};
+
+if(v("fsStandingsEditId")){
+await q(db.from("first_stage_standings").update(row).eq("id",v("fsStandingsEditId")));
+}else{
+await q(db.from("first_stage_standings").insert(row));
+}
+
+fsResetTeam();
+await fsLoadStandings();
+say("Таблица первого этапа сохранена");
+});
+
+function fsResetMatch(){
+$("fsMatchEditId").value="";
+["fsMatchDate","fsHome","fsAway","fsHomeScore","fsAwayScore","fsRound","fsVenue","fsMatchNotes"].forEach(id=>$(id).value="");
+$("fsAddMatch").textContent="ДОБАВИТЬ РЕЗУЛЬТАТ";
+$("fsCancelMatch").classList.add("hide");
+}
+$("fsCancelMatch").onclick=fsResetMatch;
+
+async function fsLoadMatches(){
+let rows=await q(db.from("first_stage_matches")
+.select("*")
+.eq("archive_id",firstStageArchive.id)
+.order("match_date",{ascending:true}));
+
+$("fsMatchesList").innerHTML=rows.map(r=>{
+let date=r.match_date?new Date(r.match_date).toLocaleString("ru-RU"):"Дата не указана";
+return item(
+`${r.home_team} ${r.home_score??"—"} : ${r.away_score??"—"} ${r.away_team}`,
+`${date} · ${r.round||""} · ${r.venue||""} ${r.notes||""}`,
+"",
+act("Изменить","fsEditMatch",r.id)+act("Удалить","fsDelMatch",r.id,true)
+);
+}).join("")||"Результатов пока нет";
+}
+
+$("fsAddMatch").onclick=()=>safe(async()=>{
+if(!firstStageArchive)throw Error("Архив ещё не загружен");
+if(!v("fsHome")||!v("fsAway"))throw Error("Укажи обе команды");
+if(n("fsHomeScore")===null||n("fsAwayScore")===null)throw Error("Укажи счёт матча");
+
+let row={
+archive_id:firstStageArchive.id,
+match_date:v("fsMatchDate")?new Date(v("fsMatchDate")).toISOString():null,
+home_team:v("fsHome"),
+away_team:v("fsAway"),
+home_score:n("fsHomeScore"),
+away_score:n("fsAwayScore"),
+round:v("fsRound")||null,
+venue:v("fsVenue")||null,
+notes:v("fsMatchNotes")||null
+};
+
+if(v("fsMatchEditId")){
+await q(db.from("first_stage_matches").update(row).eq("id",v("fsMatchEditId")));
+}else{
+let count=await q(db.from("first_stage_matches").select("id").eq("archive_id",firstStageArchive.id));
+row.sort_order=count.length;
+await q(db.from("first_stage_matches").insert(row));
+}
+
+fsResetMatch();
+await fsLoadMatches();
+say("Результат матча сохранён");
+});
+
+function fsResetAward(){
+$("fsAwardEditId").value="";
+$("fsAwardPlayer").value="";
+$("fsAwardNumber").value="";
+$("fsAwardTeam").value="";
+$("fsAwardPosition").value="";
+$("fsAwardValue").value="";
+$("fsSaveAward").textContent="СОХРАНИТЬ НОМИНАЦИЮ";
+$("fsCancelAward").classList.add("hide");
+}
+$("fsCancelAward").onclick=fsResetAward;
+
+async function fsLoadAwards(){
+let rows=await q(db.from("first_stage_awards")
+.select("*")
+.eq("archive_id",firstStageArchive.id));
+
+rows.sort((a,b)=>Object.keys(fsAwardNames).indexOf(a.award_type)-Object.keys(fsAwardNames).indexOf(b.award_type));
+
+$("fsAwardsList").innerHTML=rows.map(r=>item(
+fsAwardNames[r.award_type]||r.award_type,
+`${r.player_name} · №${r.player_number??"—"} · ${r.team_name||""} · ${r.position||""} · ${r.stat_value||""}`,
+"",
+act("Изменить","fsEditAward",r.id)+act("Удалить","fsDelAward",r.id,true)
+)).join("")||"Номинации пока не заполнены";
+}
+
+$("fsSaveAward").onclick=()=>safe(async()=>{
+if(!firstStageArchive)throw Error("Архив ещё не загружен");
+if(!v("fsAwardPlayer"))throw Error("Введи имя игрока");
+
+let row={
+archive_id:firstStageArchive.id,
+award_type:v("fsAwardType"),
+player_name:v("fsAwardPlayer"),
+player_number:n("fsAwardNumber"),
+team_name:v("fsAwardTeam")||null,
+position:v("fsAwardPosition")||null,
+stat_value:v("fsAwardValue")||null
+};
+
+if(v("fsAwardEditId")){
+await q(db.from("first_stage_awards").update(row).eq("id",v("fsAwardEditId")));
+}else{
+await q(db.from("first_stage_awards").upsert(row,{onConflict:"archive_id,award_type"}));
+}
+
+fsResetAward();
+await fsLoadAwards();
+say("Номинация сохранена");
+});
+
+$("fsPublish").onclick=()=>safe(async()=>{
+if(!firstStageArchive)throw Error("Архив не найден");
+if(!confirm("Опубликовать архив первого этапа? Посетители смогут увидеть его после добавления публичной страницы."))return;
+
+let updated=await q(db.from("first_stage_archives").update({
+is_published:true,
+updated_at:new Date().toISOString()
+}).eq("id",firstStageArchive.id).select().single());
+
+firstStageArchive=updated;
+await loadFirstStage();
+say("Архив опубликован");
+});
+
+$("fsUnpublish").onclick=()=>safe(async()=>{
+if(!firstStageArchive)throw Error("Архив не найден");
+if(!confirm("Скрыть архив от посетителей?"))return;
+
+let updated=await q(db.from("first_stage_archives").update({
+is_published:false,
+updated_at:new Date().toISOString()
+}).eq("id",firstStageArchive.id).select().single());
+
+firstStageArchive=updated;
+await loadFirstStage();
+say("Архив скрыт");
+});
+
 /* НАСТРОЙКИ */
 async function loadSettings(){
 let a=await q(db.from("site_settings").select("*").order("updated_at",{ascending:false}).limit(1));
@@ -903,6 +1260,68 @@ document.body.addEventListener("click",e=>{
 let b=e.target.closest("[data-a]");if(!b)return;
 safe(async()=>{
 let a=b.dataset.a,id=b.dataset.id;
+
+/* АРХИВ: РЕДАКТИРОВАНИЕ И УДАЛЕНИЕ */
+if(a==="fsEditTeam"){
+let r=await q(db.from("first_stage_standings").select("*").eq("id",id).single());
+$("fsStandingsEditId").value=r.id;
+$("fsPlace").value=r.place??1;
+$("fsTeam").value=r.team_name||"";
+$("fsGames").value=r.games??0;
+$("fsWins").value=r.wins??0;
+$("fsWinsOt").value=r.wins_ot??0;
+$("fsWinsSo").value=r.wins_so??0;
+$("fsLosses").value=r.losses??0;
+$("fsLossesOt").value=r.losses_ot??0;
+$("fsLossesSo").value=r.losses_so??0;
+$("fsPoints").value=r.points??0;
+$("fsAddTeam").textContent="СОХРАНИТЬ ИЗМЕНЕНИЯ";
+$("fsCancelTeam").classList.remove("hide");
+$("fsTeam").scrollIntoView({behavior:"smooth",block:"center"});
+}
+if(a==="fsDelTeam"){
+if(!confirm("Удалить эту команду из архивной таблицы?"))return;
+await q(db.from("first_stage_standings").delete().eq("id",id));
+await fsLoadStandings();say("Команда удалена из архива");
+}
+if(a==="fsEditMatch"){
+let r=await q(db.from("first_stage_matches").select("*").eq("id",id).single());
+$("fsMatchEditId").value=r.id;
+$("fsMatchDate").value=dt(r.match_date);
+$("fsHome").value=r.home_team||"";
+$("fsAway").value=r.away_team||"";
+$("fsHomeScore").value=r.home_score??"";
+$("fsAwayScore").value=r.away_score??"";
+$("fsRound").value=r.round||"";
+$("fsVenue").value=r.venue||"";
+$("fsMatchNotes").value=r.notes||"";
+$("fsAddMatch").textContent="СОХРАНИТЬ ИЗМЕНЕНИЯ";
+$("fsCancelMatch").classList.remove("hide");
+$("fsHome").scrollIntoView({behavior:"smooth",block:"center"});
+}
+if(a==="fsDelMatch"){
+if(!confirm("Удалить этот результат матча из архива?"))return;
+await q(db.from("first_stage_matches").delete().eq("id",id));
+await fsLoadMatches();say("Результат удалён");
+}
+if(a==="fsEditAward"){
+let r=await q(db.from("first_stage_awards").select("*").eq("id",id).single());
+$("fsAwardEditId").value=r.id;
+$("fsAwardType").value=r.award_type;
+$("fsAwardPlayer").value=r.player_name||"";
+$("fsAwardNumber").value=r.player_number??"";
+$("fsAwardTeam").value=r.team_name||"";
+$("fsAwardPosition").value=r.position||"";
+$("fsAwardValue").value=r.stat_value||"";
+$("fsSaveAward").textContent="СОХРАНИТЬ ИЗМЕНЕНИЯ";
+$("fsCancelAward").classList.remove("hide");
+$("fsAwardPlayer").scrollIntoView({behavior:"smooth",block:"center"});
+}
+if(a==="fsDelAward"){
+if(!confirm("Удалить эту номинацию?"))return;
+await q(db.from("first_stage_awards").delete().eq("id",id));
+await fsLoadAwards();say("Номинация удалена");
+}
 
 if(a==="editnews"){
 let r=await q(db.from("news").select("*").eq("id",id).single());
