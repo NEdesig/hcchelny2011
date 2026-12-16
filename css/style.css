@@ -8,8 +8,8 @@
 ========================================= */
 
 @font-face {
-  font-family: "StapelBold";
-  src: url("../Stapel-Bold.woff") format("woff");
+  font-family: "TTOctosquares-Black";
+  src: url("../TTOctosquares-Black.woff") format("woff");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
@@ -53,14 +53,14 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 90px;
-  font-family: "StapelBold", Arial, sans-serif;
+  font-family: "TTOctosquares-Black", Arial, sans-serif;
 }
 
 body {
   margin: 0;
   background: var(--white);
   color: var(--ink);
-  font-family: "StapelBold", Arial, sans-serif;
+  font-family: "TTOctosquares-Black", Arial, sans-serif;
   font-size: 15px;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
