@@ -444,7 +444,15 @@
 
       const now = Date.now();
 
+      // Сначала живые матчи, затем будущие,
+      // после них — завершённые.
       matches.sort((a, b) => {
+        const aLive = a.status === "live";
+        const bLive = b.status === "live";
+
+        if (aLive && !bLive) return -1;
+        if (!aLive && bLive) return 1;
+
         const aDate = new Date(a.match_date).getTime();
         const bDate = new Date(b.match_date).getTime();
 
@@ -490,7 +498,10 @@
     const streamURL = safeExternalURL(match.stream_url);
 
     return `
-      <article class="match-row">
+      <article
+        class="match-row"
+        ${live ? 'style="border: 2px solid var(--accent);"' : ""}
+      >
         <a
           class="match-row-main"
           href="match.html?id=${encodeURIComponent(match.id)}"
@@ -540,17 +551,29 @@
 
     const now = Date.now();
 
-    const next = matches
+    // Если есть матч в прямом эфире — показываем его.
+    // Если нет — показываем ближайший предстоящий.
+    const liveMatch = matches.find(
+      match => match.status === "live"
+    );
+
+    const nextMatch = matches
       .filter(match => {
         if (match.status === "finished") return false;
 
         const date = new Date(match.match_date).getTime();
 
-        return date >= now || match.status === "live";
+        return date >= now;
       })
       .sort((a, b) => new Date(a.match_date) - new Date(b.match_date))[0];
 
     const today = new Date();
+
+    const todayStart = new Date(
+      today.getFullYear(),
+      today.getMonth(),
+      today.getDate()
+    ).getTime();
 
     const todayEnd = new Date(
       today.getFullYear(),
@@ -562,12 +585,11 @@
       .filter(match =>
         match.status === "finished" &&
         new Date(match.match_date).getTime() < todayEnd &&
-        new Date(match.match_date).getTime() >=
-          new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime()
+        new Date(match.match_date).getTime() >= todayStart
       )
       .sort((a, b) => new Date(b.match_date) - new Date(a.match_date))[0];
 
-    const match = next || finishedToday;
+    const match = liveMatch || nextMatch || finishedToday;
 
     if (!match) {
       if (dateElement) dateElement.textContent = "СКОРО";
@@ -578,7 +600,9 @@
     if (dateElement) {
       dateElement.textContent = match.status === "finished"
         ? "ИТОГ МАТЧА"
-        : getMatchDayLabel(match.match_date);
+        : match.status === "live"
+          ? "МАТЧ В ПРЯМОМ ЭФИРЕ"
+          : getMatchDayLabel(match.match_date);
     }
 
     const finished = match.status === "finished";
@@ -586,7 +610,10 @@
     const streamURL = safeExternalURL(match.stream_url);
 
     container.innerHTML = `
-      <div class="match-card">
+      <div
+        class="match-card"
+        ${live ? 'style="border: 2px solid var(--accent);"' : ""}
+      >
         <div class="match-teams">
           <div class="match-team">
             ${imageHTML(match.home?.logo_path, match.home?.name || "Хозяева", "match-team-logo")}
@@ -719,8 +746,6 @@
     const container = $("#statsList");
     if (!container) return;
 
-    // Совместимость с текущим index.html:
-    // кнопка передаёт defenders, а база хранит defense_scorers.
     const databaseType = type === "defenders"
       ? "defense_scorers"
       : type;
