@@ -1,9 +1,9 @@
 
 window.SUPABASE_URL =
-  "https://jxlbojosxaaqnyuzohnw.supabase.co";
+  "https://xnmedlmrsiqfrrojjpys.supabase.co";
 
 window.SUPABASE_ANON_KEY =
-  "sb_publishable_wNNvPktjjKpz3csoDMo3JA_4duyLAzL";
+  "sb_publishable_zmmB6J0XdqjrgfRAaSbIog_nAq1zBR2";
 
 window.STORAGE_BUCKET = "site-media";
 
