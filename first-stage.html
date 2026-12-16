@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000056">
+  <meta name="description" content="Архив первого этапа Кубка Поволжья — ХК Челны 2011.">
+  <title>Первый этап — ХК Челны 2011</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/first-stage.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="header-logo-link" href="./" aria-label="На главную">
+        <img class="header-logo" src="assets/logo.png" alt="Логотип команды">
+      </a>
+
+      <a class="header-center" href="./">
+        <span class="header-team-name">Челны 2011</span>
+        <span class="header-subtitle">хоккейный клуб</span>
+      </a>
+
+      <button id="menuButton" class="header-menu" type="button"
+        aria-label="Открыть меню" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div id="mobileMenu" class="mobile-menu" aria-hidden="true">
+    <button id="menuClose" class="menu-close" type="button"
+      aria-label="Закрыть меню">×</button>
+
+    <nav class="mobile-menu-panel">
+      <a href="./">Главная</a>
+      <a href="./#news">Новости</a>
+      <a href="./#matches">Все матчи</a>
+      <a href="./#competition">Текущий этап</a>
+      <a href="first-stage.html">Первый этап</a>
+    </nav>
+  </div>
+
+  <main>
+    <section class="page-section first-stage-page">
+      <div class="section-heading first-stage-heading">
+        <div>
+          <p class="section-kicker">АРХИВ СОРЕВНОВАНИЯ</p>
+          <h1 id="archiveTitle">Первый этап</h1>
+          <p id="archiveSubtitle" class="first-stage-subtitle">
+            Кубок Поволжья
+          </p>
+        </div>
+      </div>
+
+      <div id="archiveDescription"
+        class="first-stage-description" hidden></div>
+
+      <div id="archiveLoading" class="loading-state">
+        Загружаем архив...
+      </div>
+
+      <div id="archiveUnavailable" class="empty-state" hidden>
+        Архив первого этапа пока не опубликован.
+      </div>
+
+      <div id="archiveContent" hidden>
+
+        <section class="first-stage-block">
+          <div class="first-stage-block-heading">
+            <p class="section-kicker">ИТОГИ ЭТАПА</p>
+            <h2>Турнирная таблица</h2>
+          </div>
+
+          <div class="standings-scroll">
+            <table class="standings-table first-stage-table">
+              <thead>
+                <tr>
+                  <th>М</th>
+                  <th>Команда</th>
+                  <th>И</th>
+                  <th>В</th>
+                  <th>ВО</th>
+                  <th>ВБ</th>
+                  <th>П</th>
+                  <th>ПО</th>
+                  <th>ПБ</th>
+                  <th>О</th>
+                </tr>
+              </thead>
+              <tbody id="firstStageStandings"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="first-stage-block">
+          <div class="first-stage-block-heading">
+            <p class="section-kicker">КАЛЕНДАРЬ И РЕЗУЛЬТАТЫ</p>
+            <h2>Матчи первого этапа</h2>
+          </div>
+
+          <div id="firstStageMatches" class="first-stage-matches"></div>
+        </section>
+
+        <section class="first-stage-block">
+          <div class="first-stage-block-heading">
+            <p class="section-kicker">ИНДИВИДУАЛЬНЫЕ ИТОГИ</p>
+            <h2>Лидеры этапа</h2>
+          </div>
+
+          <div id="firstStageAwards" class="first-stage-awards"></div>
+        </section>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <img src="assets/logo.png" alt="" class="footer-logo">
+      <div>
+        <strong>Челны 2011</strong>
+        <p>Набережные Челны</p>
+        <p>© <span id="footerYear"></span></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/first-stage.js"></script>
+</body>
+</html>
