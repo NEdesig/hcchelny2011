@@ -53,14 +53,14 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 90px;
-  font-family: "TTOctosquares-Black", Arial, sans-serif;
+  font-family: "TTOctosquares-Black", Arial, Extra Bold;
 }
 
 body {
   margin: 0;
   background: var(--white);
   color: var(--ink);
-  font-family: "TTOctosquares-Black", Arial, sans-serif;
+  font-family: "TTOctosquares-Black", Arial, Extra Bold;
   font-size: 15px;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
